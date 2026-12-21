@@ -1,28 +1,11 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @layer base {
   body {
     @apply bg-zinc-950 text-zinc-50 antialiased;
   }
+}
 
-  /* Dark scrollbar to match the theme */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    @apply bg-zinc-950;
-  }
-  ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-zinc-700;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-zinc-600;
-  }
-
-  /* Select options inherit background on supported browsers */
-  option {
-    @apply bg-zinc-800 text-zinc-50;
-  }
+@utility field {
+  @apply w-full rounded-lg border border-zinc-600 bg-zinc-800 px-3.5 py-2.5 text-zinc-50 placeholder:text-zinc-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400;
 }

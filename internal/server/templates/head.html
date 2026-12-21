@@ -1,0 +1,15 @@
+{{define "head"}}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #09090b; color: #fafafa; font: 16px/1.5 system-ui, sans-serif; }
+  main { box-sizing: border-box; width: min(24rem, calc(100vw - 2rem)); padding: 2rem; border: 1px solid #27272a; border-radius: 1rem; background: #18181b; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  p { margin: .5rem 0 0; color: #a1a1aa; font-size: .9rem; overflow-wrap: anywhere; }
+  label { display: block; margin: 1.5rem 0 .4rem; font-size: .9rem; }
+  input, button { box-sizing: border-box; width: 100%; padding: .7rem .9rem; border-radius: .5rem; font: inherit; }
+  input { border: 1px solid #52525b; background: #27272a; color: inherit; }
+  button { margin-top: 1rem; border: 0; background: #fafafa; color: #09090b; font-weight: 600; cursor: pointer; }
+  :focus-visible { outline: 2px solid #a1a1aa; outline-offset: 2px; }
+  .error { color: #fca5a5; }
+</style>{{end}}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<title>Senha necessária</title>
+{{template "head"}}
+</head>
+<body>
+<main>
+  <h1>Senha necessária</h1>
+  <p>O link /{{.Slug}} está protegido.</p>
+  <form method="post">
+    <label for="password">Senha</label>
+    <input id="password" name="password" type="password" required autofocus autocomplete="off"{{if .IsDenied}} aria-invalid="true" aria-describedby="error"{{end}}>
+    {{if .IsDenied}}<p id="error" class="error" role="alert">Senha incorreta. Tente de novo.</p>{{end}}
+    <button>Abrir link</button>
+  </form>
+</main>
+</body>
+</html>

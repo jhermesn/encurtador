@@ -1,0 +1,19 @@
+{
+  "errors": {
+    "slug_taken": "Esse endereço já está em uso. Escolha outro.",
+    "invalid_slug": "Use de 2 a 50 letras minúsculas, números ou hífens.",
+    "invalid_target": "Informe um endereço que comece com http:// ou https://.",
+    "invalid_expiry": "A validade precisa estar no futuro.",
+    "invalid_password": "A senha pode ter no máximo 72 caracteres.",
+    "not_found": "Esse link não existe mais. Atualize a página.",
+    "unauthenticated": "Sua sessão terminou. Recarregue a página para entrar de novo.",
+    "unknown": "Não deu para concluir. Recarregue a página e tente de novo."
+  },
+  "expiries": [
+    { "label": "Nunca", "hours": 0 },
+    { "label": "1 dia", "hours": 24 },
+    { "label": "1 semana", "hours": 168 },
+    { "label": "1 mês", "hours": 720 },
+    { "label": "1 ano", "hours": 8760 }
+  ]
+}

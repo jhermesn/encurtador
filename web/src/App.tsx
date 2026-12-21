@@ -1,56 +1,48 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
-import ShortenerForm from './components/ShortenerForm'
-import PasswordGate from './components/PasswordGate'
-import ManagePage from './components/ManagePage'
-import NotFound from './components/NotFound'
-
-function Header() {
-  return (
-    <header className="border-b border-zinc-800/60">
-      <div className="mx-auto flex max-w-screen-sm items-center justify-between px-4 py-3">
-        <Link to="/" className="flex items-center opacity-90 transition-opacity hover:opacity-100">
-          <img
-            src={`${import.meta.env.BASE_URL}linklogo-nobg.png`}
-            alt="Encurtador"
-            className="h-8 w-auto"
-          />
-        </Link>
-        <a
-          href="https://jhermesn.dev"
-          className="text-xs text-zinc-500 transition-colors hover:text-zinc-300"
-        >
-          jhermesn.dev →
-        </a>
-      </div>
-    </header>
-  )
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-zinc-800/60 py-6">
-      <p className="text-center text-xs text-zinc-600">
-        <a href="https://jhermesn.dev" className="hover:underline">Jorge Hermes</a> &copy; 2026. Todos os Direitos Reservados.
-      </p>
-    </footer>
-  )
-}
+import { useEffect, useState } from 'react'
+import { createLink, deleteLink, type Link, listLinks, type NewLink } from './api'
+import LinkForm from './LinkForm'
+import LinkList from './LinkList'
 
 export default function App() {
+  const [links, setLinks] = useState<Link[]>()
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    listLinks()
+      .then(setLinks)
+      .catch((reason: Error) => setError(reason.message))
+  }, [])
+
+  async function handleCreate(input: NewLink) {
+    const created = await createLink(input)
+    setLinks((current = []) => [created, ...current])
+  }
+
+  async function handleDelete(slug: string) {
+    setError('')
+    try {
+      await deleteLink(slug)
+      setLinks((current) => current?.filter((link) => link.slug !== slug))
+    } catch (reason) {
+      setError((reason as Error).message)
+    }
+  }
+
   return (
-    <BrowserRouter basename="/encurtador">
-      <div className="flex min-h-screen flex-col">
-        <Header />
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<ShortenerForm />} />
-            <Route path="/gate/:slug" element={<PasswordGate />} />
-            <Route path="/manage/:slug" element={<ManagePage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
-    </BrowserRouter>
+    <main className="mx-auto grid w-full grid-cols-1 max-w-2xl gap-10 px-4 py-10 sm:py-16">
+      <h1 className="text-3xl font-bold tracking-tight">Encurtador</h1>
+      <LinkForm onCreate={handleCreate} />
+      <section aria-labelledby="links-title" className="grid grid-cols-1 gap-4">
+        <h2 id="links-title" className="text-lg font-semibold">
+          Seus links
+        </h2>
+        {error && (
+          <p role="alert" className="text-red-300">
+            {error}
+          </p>
+        )}
+        {links && <LinkList links={links} onDelete={handleDelete} />}
+      </section>
+    </main>
   )
 }
